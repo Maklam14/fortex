@@ -23,24 +23,26 @@ if (vitrine && "IntersectionObserver" in window) {
 }
 
 const lightbox = document.querySelector("#gallery-lightbox");
-const imagemAmpliada = document.querySelector(
-  "#gallery-lightbox-image"
-);
+const imagemAmpliada = document.querySelector("#gallery-lightbox-image");
 
 if (lightbox && imagemAmpliada) {
   const botaoFechar = lightbox.querySelector(".gallery-close");
+  const legenda = lightbox.querySelector("#gallery-caption");
 
   document.querySelectorAll(".gallery-item").forEach((botao) => {
     botao.addEventListener("click", () => {
       const imagem = botao.querySelector("img");
 
-      // Não abre imagens que ainda não carregaram ou estão quebradas
-      if (!imagem || !imagem.complete || imagem.naturalWidth === 0) {
-        return;
-      }
+      if (!imagem) return;
 
       imagemAmpliada.src = imagem.currentSrc || imagem.src;
       imagemAmpliada.alt = imagem.alt;
+
+      if (legenda) {
+        const descricao = (botao.dataset.caption ?? "").trim();
+        legenda.textContent = descricao;
+        legenda.hidden = descricao === "";
+      }
 
       lightbox.showModal();
       document.body.classList.add("gallery-aberta");
@@ -51,14 +53,12 @@ if (lightbox && imagemAmpliada) {
     lightbox.close();
   });
 
-  // Fecha ao clicar na área escura ao redor da foto
   lightbox.addEventListener("click", (evento) => {
     if (evento.target === lightbox) {
       lightbox.close();
     }
   });
 
-  // Também executa quando a pessoa fecha usando Esc
   lightbox.addEventListener("close", () => {
     document.body.classList.remove("gallery-aberta");
     imagemAmpliada.removeAttribute("src");

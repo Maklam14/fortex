@@ -730,3 +730,61 @@ footer {
   }
 }
 
+#gallery-lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: max-content;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: auto;
+  background: #171717;
+}
+
+#gallery-lightbox::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+
+#gallery-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(960px, calc(100vw - 24px));
+  max-height: 76dvh;
+  object-fit: contain;
+}
+
+#gallery-caption {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  contain: inline-size;
+  margin: 0;
+  padding: 12px 18px;
+  color: #eee;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+#gallery-lightbox .gallery-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 70%);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}

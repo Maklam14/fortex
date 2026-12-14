@@ -64,23 +64,16 @@
 
         <!-- Grade principal -->
         <div class="gallery-grid">
-            <button class="gallery-item" type="button" aria-label="Ampliar foto da fachada 1">
-                <img src="assets/design/1.jpeg" alt="Fachada comercial com identificação da empresa" loading="lazy">
+            <button class="gallery-item" type="button" aria-label="Ampliar foto da fachada 1"
+                data-caption="Telha termo acústica com acabamento amadeirado">
+            <img src="assets//cobertura/1.jpg" alt="Fachada comercial com identificação da empresa" loading="lazy">
             </button>
 
-            <button class="gallery-item" type="button" aria-label="Ampliar foto da fachada 2">
-                <img src="assets/design/1.jpeg" alt="Projeto de fachada com letras caixas" loading="lazy">
-            </button>
-
-            <button class="gallery-item" type="button" aria-label="Ampliar foto da fachada 3">
-                <img src="assets/design/1.jpeg" alt="Fachada com painel de comunicação visual" loading="lazy">
-            </button>
-
-            <button class="gallery-item" type="button" aria-label="Ampliar foto da fachada 4">
-                <img src="assets/design/1.jpeg" alt="Detalhe do acabamento de uma fachada" loading="lazy">
+            <button class="gallery-item" type="button" aria-label="Ampliar foto da fachada 2"
+                data-caption="Telha termo acústica com acabamento amadeirado">
+                <img src="assets/cobertura/2.jpg" alt="Projeto de fachada com letras caixas" loading="lazy">
             </button>
         </div>
-
         <!-- Adicione este bloco uma única vez, fora da galeria -->
         <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Visualização ampliada da foto">
             <button class="gallery-close" type="button" aria-label="Fechar foto" autofocus>
@@ -88,6 +81,7 @@
             </button>
 
             <img id="gallery-lightbox-image" alt="">
+            <p id="gallery-caption" hidden></p>
         </dialog>
 
         <!-- Lightbox -->
